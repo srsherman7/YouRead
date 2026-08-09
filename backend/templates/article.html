@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouRead - Article</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header class="site-header">
+            <div class="container">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#6366f1"/>
+                        <path d="M10 8h12a2 2 0 012 2v12a2 2 0 01-2 2H10a2 2 0 01-2-2V10a2 2 0 012-2z" fill="#fff" opacity="0.3"/>
+                        <path d="M11 12h10M11 16h8M11 20h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>YouRead</span>
+                </div>
+                <nav>
+                    <a href="/" class="nav-link">Convert New</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Loading State -->
+            <section class="loading-section" v-if="loading">
+                <div class="container">
+                    <div class="loading-card">
+                        <div class="loading-animation">
+                            <div class="pulse-ring"></div>
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <rect x="8" y="8" width="32" height="32" rx="4" stroke="#6366f1" stroke-width="2"/>
+                                <path d="M16 18h16M16 24h12M16 30h8" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Converting video to article...</h3>
+                        <p>Fetching transcript and formatting your article</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <section class="error-section" v-if="errorMessage && !loading">
+                <div class="container">
+                    <div class="error-card">
+                        <h3>Something went wrong</h3>
+                        <p>{{ errorMessage }}</p>
+                        <a href="/" class="new-convert-btn">Go Back</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Article Result -->
+            <section class="article-section" v-if="article && !loading">
+                <div class="container">
+                    <article class="article-card">
+                        <div class="article-header">
+                            <img :src="article.thumbnail" :alt="article.title" class="article-thumbnail" @error="handleImageError">
+                            <div class="article-meta">
+                                <h2>{{ article.title }}</h2>
+                                <div class="meta-details">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 14A6 6 0 108 2a6 6 0 000 12z" stroke="currentColor" stroke-width="1.2"/>
+                                            <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                        </svg>
+                                        {{ article.reading_time }} min read
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M13 13H3V3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                            <path d="M3 10l3-3 2 2 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        {{ article.word_count.toLocaleString() }} words
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 2a6 6 0 016 6c0 3.3-6 8-6 8S2 11.3 2 8a6 6 0 016-6z" stroke="currentColor" stroke-width="1.2"/>
+                                            <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2"/>
+                                        </svg>
+                                        {{ article.author }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="article-body">
+                            <div v-for="(section, index) in article.sections" :key="index" class="article-section-content">
+                                <h3 v-if="section.heading" class="section-heading">{{ section.heading }}</h3>
+                                <p v-for="(paragraph, pIndex) in section.paragraphs" :key="pIndex" class="article-paragraph">
+                                    {{ paragraph }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="article-footer">
+                            <a :href="article.source_url" target="_blank" class="source-link">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 3H3v10h10v-3M9 3h4v4M14 2L7 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Watch Original Video
+                            </a>
+                            <a href="/" class="new-convert-btn">Convert Another</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2026 YouRead. Convert videos to articles instantly.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const { createApp, ref, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                const article = ref(null);
+                const loading = ref(true);
+                const errorMessage = ref('');
+
+                const handleImageError = (e) => {
+                    e.target.style.display = 'none';
+                };
+
+                onMounted(async () => {
+                    const params = new URLSearchParams(window.location.search);
+                    const url = params.get('url');
+
+                    if (!url) {
+                        errorMessage.value = 'No YouTube URL provided.';
+                        loading.value = false;
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch('/api/convert', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ url: url })
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            errorMessage.value = data.error || 'Failed to convert video.';
+                        } else {
+                            article.value = data;
+                            document.title = `YouRead - ${data.title}`;
+                        }
+                    } catch (err) {
+                        errorMessage.value = 'Network error. Please check that the server is running.';
+                    } finally {
+                        loading.value = false;
+                    }
+                });
+
+                return { article, loading, errorMessage, handleImageError };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

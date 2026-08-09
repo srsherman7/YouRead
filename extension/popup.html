@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 320px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f0f13;
+            color: #e4e4e7;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2e2e3a;
+        }
+
+        .header svg {
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .status.error {
+            color: #ef4444;
+        }
+
+        .status.success {
+            color: #10b981;
+        }
+
+        .url-preview {
+            background: #1a1a23;
+            border: 1px solid #2e2e3a;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 16px;
+            word-break: break-all;
+            max-height: 60px;
+            overflow: hidden;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #4f46e5;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #23232f;
+            color: #e4e4e7;
+            border: 1px solid #2e2e3a;
+            margin-top: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #2e2e3a;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .settings {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #2e2e3a;
+        }
+
+        .settings label {
+            font-size: 11px;
+            color: #9ca3af;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .settings input {
+            width: 100%;
+            background: #1a1a23;
+            border: 1px solid #2e2e3a;
+            border-radius: 6px;
+            padding: 8px 10px;
+            color: #e4e4e7;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .settings input:focus {
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#6366f1"/>
+            <path d="M10 8h12a2 2 0 012 2v12a2 2 0 01-2 2H10a2 2 0 01-2-2V10a2 2 0 012-2z" fill="#fff" opacity="0.3"/>
+            <path d="M11 12h10M11 16h8M11 20h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h1>YouRead</h1>
+    </div>
+
+    <div id="status" class="status">Checking current tab...</div>
+    <div id="url-preview" class="url-preview" style="display:none;"></div>
+    
+    <button id="convert-btn" class="btn btn-primary" disabled>
+        Convert to Article
+    </button>
+
+    <button id="open-app-btn" class="btn btn-secondary">
+        Open YouRead App
+    </button>
+
+    <div class="settings">
+        <label>Server URL</label>
+        <input type="text" id="server-url" value="http://localhost:5000" placeholder="http://localhost:5000">
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
