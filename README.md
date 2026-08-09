@@ -17,6 +17,9 @@
 - Automatic section headings, paragraph formatting, and reading time estimates
 - No YouTube API key required
 - Works with manually created and auto-generated captions
+<img width="2346" height="1329" alt="youread_ss1" src="https://github.com/user-attachments/assets/ecd6ebd3-3baa-4cb8-8ce8-9787352eb266" />
+<img width="1369" height="1276" alt="article_ss" src="https://github.com/user-attachments/assets/a9df0ea5-628d-4708-ade2-d1bb4ef52a30" />
+<img width="399" height="526" alt="exstention_ss1" src="https://github.com/user-attachments/assets/b993229d-d403-43ba-a3b6-6c4504cbb256" />
 
 ---
 
